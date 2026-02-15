@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StopWatch</title>
+    <link rel="styleSheet" href="styleSheet.css">
+</head>
+<body>
+    <section class = "container">
+        <p id = "countDown">00:00</p>
+        <section class = "btn">
+            <button class = "start_btn">Start</button>
+            <button class = "stop_btn">Stop</button>
+            <button class = "GetTime_btn">Get Time</button>
+            <button class = "reset_btn">Reset</button> 
+            <button class = "clear_btn">Clear Time</button>
+        </section>
+        <section class = "resetvalue"></section>
+    </section>
+    
+    <footer class = "foot">Made with ❤️ by Amit Kashyap</footer>
+</body>
+<script>
+    const countDownElement = document.getElementById("countDown");
+    const resetvalueElement = document.querySelector(".resetvalue");
+    let startCount = 0;
+    let intervalID = null;
+
+    const format = (totalSecond) => {
+        const hours = Math.floor(totalSecond / 3600);
+        const minutes = Math.floor((totalSecond % 3600)/60);
+        const seconds = totalSecond % 60;
+        return `${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+    }
+
+    //function for start button
+    const start_btn = () => { 
+        intervalID = setInterval(() =>{
+            startCount++;
+            countDownElement.innerHTML = format(startCount);
+        }, 1000);
+    };
+
+    //function for stop button
+    const stop_btn = () => {
+        clearInterval(intervalID);
+        intervalID = null;
+    };
+
+    //function for reset
+     const reset_btn = () => {
+        clearInterval(intervalID);
+        intervalID = null;
+        startCount = 0;
+        countDownElement.innerHTML = format(startCount);
+    };
+
+    //function for getTime
+    const GetTime_btn = () => {
+        const para = document.createElement("p");
+        para.innerText = `The Stop time is ${format(startCount)}`;
+        if(startCount !== 0)
+        {
+            resetvalueElement.append(para);
+        }
+    };
+
+    //function for clear time
+    const clear_btn = () => {
+        resetvalueElement.innerHTML = "";
+    };
+
+     //EventListen
+    document
+        .querySelector(".start_btn")
+        .addEventListener("click", start_btn);
+
+    document
+        .querySelector(".stop_btn")
+        .addEventListener("click", stop_btn);
+
+    document
+        .querySelector(".reset_btn")
+        .addEventListener("click", reset_btn);
+
+    document
+        .querySelector(".GetTime_btn")
+        .addEventListener("click", GetTime_btn);
+
+    document
+        .querySelector(".clear_btn")
+        .addEventListener("click", clear_btn);
+
+    countDownElement.innerText = format(0);
+</script>
+</html>
